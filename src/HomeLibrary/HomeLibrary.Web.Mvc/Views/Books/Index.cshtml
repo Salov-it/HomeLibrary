@@ -1,10 +1,10 @@
 ﻿@model IEnumerable<HomeLibrary.Web.Mvc.ViewModels.BookViewModel>
 
 <div class="page-header">
-    <h1>Library</h1>
+    <h1>Home Library</h1>
     <div class="page-actions">
-        <a class="btn" href="/Books/Create">Add book</a>
-        <a class="btn secondary" href="/Books/SearchByChapter">XML Search</a>
+        <a class="btn primary" href="/Books/Create">Add book</a>
+        <a class="btn secondary" href="/Books/SearchByChapter">Search in contents</a>
     </div>
 </div>
 
@@ -17,7 +17,7 @@
                 <th>Author</th>
                 <th>Year</th>
                 <th>ISBN</th>
-                <th></th>
+                <th class="actions">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -29,8 +29,7 @@
                     <td>@b.PublishYear</td>
                     <td>@b.ISBN</td>
                     <td class="actions">
-                        <a href="/Books/Details/@b.Id" class="link">View</a>
-                        <a href="/Books/Edit/@b.Id" class="link">Edit</a>
+                        <a href="/Books/Details/@b.Id" class="link">Open</a>
                         <a href="/Books/Delete/@b.Id" class="link danger">Delete</a>
                     </td>
                 </tr>
@@ -41,8 +40,8 @@
 else
 {
     <div class="empty-state">
-        <h3>No books yet</h3>
-        <p>Add your first book to start building your library.</p>
-        <a class="btn" href="/Books/Create">Add first book</a>
+        <h3>Your library is empty</h3>
+        <p>Add your first book to begin.</p>
+        <a class="btn primary" href="/Books/Create">Add first book</a>
     </div>
 }
