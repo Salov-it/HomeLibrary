@@ -1,0 +1,55 @@
+﻿@model HomeLibrary.Web.Mvc.ViewModels.BookViewModel
+
+<h2>Book</h2>
+
+<div class="card">
+    <b>Title:</b> @(Model.Title ?? "—") <br />
+    <b>Author:</b> @(Model.Author ?? "—") <br />
+    <b>Year:</b> @(Model.PublishYear) <br />
+    <b>ISBN:</b> @(Model.ISBN ?? "—")
+</div>
+
+<h3>Contents</h3>
+
+<div class="card">
+    @if (!string.IsNullOrWhiteSpace(Model.ContentsXml))
+    {
+        @Html.Raw(RenderContents(Model.ContentsXml))
+    }
+    else
+    {
+        <i>No contents</i>
+    }
+</div>
+
+<a href="/Books">Back</a>
+
+@functions {
+    private string RenderContents(string xml)
+    {
+        try
+        {
+            var doc = System.Xml.Linq.XDocument.Parse(xml);
+            var sb = new System.Text.StringBuilder();
+
+            sb.Append("<ul class='chapters'>");
+
+            foreach (var ch in doc.Root!.Elements("chapter"))
+            {
+                var title = ch.Attribute("title")?.Value ?? "";
+
+                sb.Append("<li>");
+                sb.Append(System.Net.WebUtility.HtmlEncode(title));
+                sb.Append("</li>");
+            }
+
+            sb.Append("</ul>");
+            return sb.ToString();
+        }
+        catch
+        {
+            return "<i>Invalid contents format</i>";
+        }
+    }
+}
+

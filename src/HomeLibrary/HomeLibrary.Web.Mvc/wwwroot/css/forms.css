@@ -1,0 +1,61 @@
+﻿form {
+    background: var(--card);
+    padding: 32px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 640px;
+}
+
+.form-group {
+    margin-bottom: 20px
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 160px
+}
+
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+/* Buttons */
+button, .btn {
+    background: var(--primary);
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+    button:hover, .btn:hover {
+        background: var(--primary-dark);
+    }
+
+    .btn.secondary {
+        background: #eef2ff;
+        color: var(--primary);
+    }
+
+        .btn.secondary:hover {
+            background: #e0e7ff;
+        }

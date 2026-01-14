@@ -1,0 +1,6 @@
+CREATE PROCEDURE Book_GetById
+    @Id INT
+AS
+BEGIN
+    SELECT * FROM Books WHERE Id = @Id;
+END

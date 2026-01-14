@@ -1,0 +1,40 @@
+﻿@model IEnumerable<HomeLibrary.Web.Mvc.ViewModels.BookViewModel>
+
+<h2>Search by chapter</h2>
+
+<form method="get">
+    <input name="q" placeholder="Chapter title" value="@Context.Request.Query["q"]" />
+    <button class="btn">Search</button>
+</form>
+
+@if (Model != null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Year</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var b in Model)
+                {
+                    <tr>
+                        <td>@b.Title</td>
+                        <td>@b.Author</td>
+                        <td>@b.PublishYear</td>
+                        <td><a href="/Books/Details/@b.Id">View</a></td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="4"><i>No matches found</i></td></tr>
+            }
+        </tbody>
+    </table>
+}

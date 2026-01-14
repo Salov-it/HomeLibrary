@@ -1,0 +1,60 @@
+﻿.table {
+    width: 100%;
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border-collapse: collapse;
+}
+
+    .table th {
+        background: #f8fafc;
+        text-align: left;
+        padding: 16px;
+        font-weight: 600;
+    }
+
+    .table td {
+        padding: 16px;
+        border-top: 1px solid var(--border);
+    }
+
+    .table tr:hover {
+        background: #f9fafb;
+    }
+
+    .table a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .table a:hover {
+            text-decoration: underline
+        }
+
+/* Mobile */
+@media(max-width:768px) {
+    .table thead {
+        display: none
+    }
+
+    .table tr {
+        display: block;
+        padding: 16px;
+        border-bottom: 1px solid var(--border)
+    }
+
+    .table td {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        padding: 8px 0;
+    }
+
+        .table td::before {
+            content: attr(data-label);
+            color: var(--muted);
+            font-weight: 500;
+        }
+}

@@ -1,0 +1,14 @@
+﻿using HomeLibrary.Application.Dtos;
+using HomeLibrary.Application.Dtos.Book;
+using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HomeLibrary.Application.CQRS.Queries.Book.GetBookById
+{
+    public sealed record GetBookByIdQuery(int Id) : IRequest<OperationResult<BookViewDto?>>;
+
+}
