@@ -12,7 +12,7 @@ namespace HomeLibrary.Infrastructure
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, bool isWebForms = false)
         {
             if (isWebForms)
-                services.AddScoped<IConnectionStringProvider, WebConfigConnectionStringProvider>();
+                services.AddScoped<IConnectionStringProvider, AppSettingsConnectionStringProvider>();
             else
                 services.AddScoped<IConnectionStringProvider, ConfigurationConnectionStringProvider>();
 

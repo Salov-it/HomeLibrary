@@ -1,17 +1,36 @@
-namespace HomeLibrary.Web.WebForms
+using HomeLibrary.Application;
+using HomeLibrary.Infrastructure;
+using HomeLibrary.Web.WebForms.Controllers;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using App = System.Windows.Forms.Application;
+
+namespace HomeLibrary.Web.WebForms;
+
+internal static class Program
 {
-    internal static class Program
+    [STAThread]
+    static void Main()
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
-        }
+        var builder = Host.CreateApplicationBuilder();
+
+        builder.Services.AddApplication();
+        builder.Services.AddInfrastructure(true);
+
+        builder.Services.AddTransient<BooksWinFormsController>();
+
+        App.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+        App.EnableVisualStyles();
+        App.SetCompatibleTextRenderingDefault(false);
+
+        builder.Services.AddTransient<HomeLibrary.Web.WebForms.Forms.LibraryForm>();
+
+
+        using var host = builder.Build();
+        using var scope = host.Services.CreateScope();
+
+
+        var mainForm = scope.ServiceProvider.GetRequiredService<Forms.LibraryForm>();
+        App.Run(mainForm);
     }
 }
